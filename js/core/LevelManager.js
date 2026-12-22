@@ -3,9 +3,8 @@
  * Lifecycle abstraction and coordinator for individual game levels
  */
 
-import { Level1 } from '../levels/Level1.js';
+import { CircuitBreach as Level1, SignalHunt as Level3 } from '../levels/ArcadeLevels.js';
 import { Level2 } from '../levels/Level2.js';
-import { Level3 } from '../levels/Level3.js';
 import { Level4 } from '../levels/Level4.js';
 import { Level5 } from '../levels/Level5.js';
 import { getLevelMetadata } from './levelMetadata.js';

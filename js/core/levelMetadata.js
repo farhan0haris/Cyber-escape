@@ -8,13 +8,13 @@ export const LEVEL_METADATA = Object.freeze({
     number: 1,
     id: 'sector_01',
     name: 'FIREWALL GATE',
-    type: 'LOGIC HASH',
-    objective: 'SECTOR 01: FIREWALL GATE // AUTHENTICATE PASSWORD HASH',
-    standbyObjective: 'SECTOR 01: AWAITING SECURITY PUZZLE INITIALIZATION',
-    durationSeconds: 150,
+    type: 'CIRCUIT BREACH',
+    objective: 'SECTOR 01: FIREWALL GATE // CONNECT THE POWER CIRCUIT',
+    standbyObjective: 'SECTOR 01: AWAITING CIRCUIT INITIALIZATION',
+    durationSeconds: 90,
     baseScore: 1000,
     timeBonusMultiplier: 10,
-    description: 'Bypass firewall gateway by deducing the root password hash from forensic clues.'
+    description: 'Rotate circuit tiles to link the power source to the exit.'
   },
   2: {
     number: 2,
@@ -31,14 +31,14 @@ export const LEVEL_METADATA = Object.freeze({
   3: {
     number: 3,
     id: 'sector_03',
-    name: 'MEMORY DUMP',
-    type: 'DECOY FILTER',
-    objective: 'SECTOR 03: MEMORY DUMP // ISOLATE AUTHENTIC DECRYPTION KEY',
-    standbyObjective: 'SECTOR 03: AWAITING MEMORY CLUSTER INSPECTION',
+    name: 'SIGNAL HUNT',
+    type: 'SIGNAL MATCH',
+    objective: 'SECTOR 03: SIGNAL HUNT // MATCH THE REFERENCE',
+    standbyObjective: 'SECTOR 03: AWAITING SIGNAL SCAN',
     durationSeconds: 150,
     baseScore: 1200,
     timeBonusMultiplier: 15,
-    description: 'Inspect 12 cryptographic memory chips and isolate the authentic AES decryption key.'
+    description: 'Match three authentic waveforms among corrupted transmissions.'
   },
   4: {
     number: 4,
