@@ -219,7 +219,7 @@ export class GameManager {
     let retryOptions = {};
     if (this.levelManager && this.levelManager.currentLevelInstance) {
       const inst = this.levelManager.currentLevelInstance;
-      if ((currentLevel === 1 || currentLevel === 3 || currentLevel === 5) && inst.scenario) {
+      if ((currentLevel === 1 || currentLevel === 3 || currentLevel === 5 || currentLevel === 6) && inst.scenario) {
         retryOptions = { scenario: inst.scenario };
       } else if (currentLevel === 2 && inst.variant) {
         retryOptions = { variant: inst.variant };
@@ -318,6 +318,11 @@ export class GameManager {
       ? completedLevels
       : [...completedLevels, currentLevel];
 
+    if (currentLevel === 5 && gameState.state.lives === 3 && !gameState.state.isDevSession) {
+      gameState.update({ completedLevels: nextCompleted });
+      this.completeGame();
+      return;
+    }
     if (currentLevel >= 5) {
       gameState.update({ completedLevels: nextCompleted });
       this.completeGame();
@@ -435,6 +440,16 @@ export class GameManager {
         completedAt: Date.now()
       });
     }
+  }
+
+  startBlackout() {
+    const state=gameState.state;
+    if(state.status!=='COMPLETED'||state.lives!==3||!state.completedLevels.includes(5)||state.completedLevels.includes(6))return;
+    this.timer.stop();ui.hideAllModals();ui.showScreen('GAME');
+    const meta=getLevelMetadata(6);
+    gameState.update({currentLevel:6,status:'PLAYING',isCompleted:false,isGameOver:false,isPaused:false,lives:1,levelTimeRemaining:meta.durationSeconds});
+    this.levelManager.initializeLevel(6,{onComplete:()=>{this.timer.stop();this._stopElapsedTracking();this.levelManager.cleanupLevel();gameState.update({status:'COMPLETED',isCompleted:true,completedLevels:[...gameState.state.completedLevels,6]});storage.set('blackoutCleared',true);audio.playFinale();ui.showVictory(gameState.state);},onLoseLife:()=>this.retryCurrentLevel()});
+    this.levelManager.startLevel();this.timer.start(meta.durationSeconds);this._startElapsedTracking();
   }
 
   _startElapsedTracking() {

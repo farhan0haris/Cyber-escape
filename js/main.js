@@ -235,6 +235,7 @@ class App {
     }
 
     // Victory Modal: New Operation Button
+    document.getElementById('btn-blackout')?.addEventListener('click',()=>this.gameManager.startBlackout());
     const btnVicRestart = document.getElementById('btn-victory-restart');
     if (btnVicRestart) {
       btnVicRestart.addEventListener('click', () => {

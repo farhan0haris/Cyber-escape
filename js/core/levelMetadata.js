@@ -63,7 +63,8 @@ export const LEVEL_METADATA = Object.freeze({
     baseScore: 2500,
     timeBonusMultiplier: 25,
     description: 'Recall sequence echoes, synchronize carrier frequencies, and trigger the emergency root disconnect.'
-  }
+  },
+  6: {number:6,id:'sector_06',name:'BLACKOUT',type:'CLASSIFIED',objective:'BLACKOUT // REPEAT THE MEMORY SEQUENCES',standbyObjective:'CLASSIFIED',durationSeconds:65,baseScore:4000,timeBonusMultiplier:30,description:'Repeat three increasingly long randomized node sequences.'}
 });
 
 /**
@@ -71,6 +72,6 @@ export const LEVEL_METADATA = Object.freeze({
  * @param {number} levelNumber (1-5)
  */
 export function getLevelMetadata(levelNumber) {
-  const num = Math.min(5, Math.max(1, Number(levelNumber) || 1));
+  const num = Math.min(6, Math.max(1, Number(levelNumber) || 1));
   return LEVEL_METADATA[num] || LEVEL_METADATA[1];
 }

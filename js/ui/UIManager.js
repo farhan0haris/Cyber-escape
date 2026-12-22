@@ -171,7 +171,7 @@ export class UIManager {
     const meta = getLevelMetadata(state.currentLevel);
     if (this.elements.hudLevelVal) {
       const lvlStr = String(state.currentLevel).padStart(2, '0');
-      this.elements.hudLevelVal.textContent = `${lvlStr} / 05`;
+      this.elements.hudLevelVal.textContent = state.currentLevel===6?'06 / ???':`${lvlStr} / 05`;
     }
 
     // Score
@@ -260,7 +260,7 @@ export class UIManager {
       this.elements.vicScore.textContent = String(finalScore).padStart(5, '0');
     }
     if (this.elements.vicSectors) {
-      this.elements.vicSectors.textContent = '5 / 5 SECTORS';
+      this.elements.vicSectors.textContent = state.completedLevels?.includes(6)?'5 + BLACKOUT':'5 / 5 SECTORS';
     }
     if (this.elements.vicTime) {
       const totalMins = Math.floor(totalTime / 60);
@@ -283,6 +283,7 @@ export class UIManager {
       }
     }
 
+    const secret=document.getElementById('btn-blackout');if(secret)secret.hidden=!(state.lives===3&&state.completedLevels?.includes(5)&&!state.completedLevels?.includes(6)&&!state.isDevSession);
     this.showModal('modal-victory');
   }
 

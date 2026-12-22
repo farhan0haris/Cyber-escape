@@ -3,7 +3,7 @@
  * Lifecycle abstraction and coordinator for individual game levels
  */
 
-import { CircuitBreach as Level1, SignalHunt as Level3 } from '../levels/ArcadeLevels.js';
+import { CircuitBreach as Level1, SignalHunt as Level3, Blackout } from '../levels/ArcadeLevels.js';
 import { Level2 } from '../levels/Level2.js';
 import { Level4 } from '../levels/Level4.js';
 import { Level5 } from '../levels/Level5.js';
@@ -37,7 +37,8 @@ export class LevelManager {
       2: Level2,
       3: Level3,
       4: Level4,
-      5: Level5
+      5: Level5,
+      6: Blackout
     };
 
     const LevelClass = levelClasses[levelNumber] || Level1;
