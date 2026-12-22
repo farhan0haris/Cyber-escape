@@ -219,7 +219,7 @@ export class GameManager {
     let retryOptions = {};
     if (this.levelManager && this.levelManager.currentLevelInstance) {
       const inst = this.levelManager.currentLevelInstance;
-      if ((currentLevel === 1 || currentLevel === 3 || currentLevel === 5 || currentLevel === 6) && inst.scenario) {
+      if (inst.scenario) {
         retryOptions = { scenario: inst.scenario };
       } else if (currentLevel === 2 && inst.variant) {
         retryOptions = { variant: inst.variant };
@@ -444,7 +444,7 @@ export class GameManager {
 
   startBlackout() {
     const state=gameState.state;
-    if(state.status!=='COMPLETED'||state.lives!==3||!state.completedLevels.includes(5)||state.completedLevels.includes(6))return;
+    if(state.status!=='COMPLETED'||state.isDevSession||state.lives!==3||!state.completedLevels.includes(5)||state.completedLevels.includes(6))return;
     this.timer.stop();ui.hideAllModals();ui.showScreen('GAME');
     const meta=getLevelMetadata(6);
     gameState.update({currentLevel:6,status:'PLAYING',isCompleted:false,isGameOver:false,isPaused:false,lives:1,levelTimeRemaining:meta.durationSeconds});

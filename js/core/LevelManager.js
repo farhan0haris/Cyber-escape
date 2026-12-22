@@ -3,10 +3,8 @@
  * Lifecycle abstraction and coordinator for individual game levels
  */
 
-import { CircuitBreach as Level1, SignalHunt as Level3, Blackout } from '../levels/ArcadeLevels.js';
-import { Level2 } from '../levels/Level2.js';
-import { Level4 } from '../levels/Level4.js';
-import { Level5 } from '../levels/Level5.js';
+import { Blackout } from '../levels/ArcadeLevels.js';
+import { Ignition as Level1, Labyrinth as Level2, Anomaly as Level3, Overdrive as Level4, Singularity as Level5 } from '../levels/RebootLevels.js';
 import { getLevelMetadata } from './levelMetadata.js';
 
 export class LevelManager {
