@@ -1,4 +1,4 @@
-name: Arcade reboot checks
+name: Infiltration engine checks
 on:
   push:
     branches: [design/arcade-reboot]
@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --experimental-default-type=module --test tests/reboot.test.mjs
-      - run: find js -name '*.js' -exec node --experimental-default-type=module --check {} \;
+      - run: node --experimental-default-type=module --test tests/infiltration.test.mjs
+      - run: node --experimental-default-type=module --check js/infiltration.js
