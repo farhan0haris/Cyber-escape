@@ -6,3 +6,5 @@
 .signal-panel strong{display:block;color:#ffc16f;font-size:20px;margin-top:4px}.station-row{position:relative;margin:15px 0;padding-bottom:10px;border-bottom:3px solid #31483d;font:11px monospace;display:flex;justify-content:space-between;gap:4px}.station-row i{position:absolute;height:3px;background:#75e6b5;bottom:-3px;left:0}.signal-panel p{line-height:1.65}
 
 .signal-panel .station-row{flex-wrap:wrap}.signal-panel .station-row b{font-size:10px;max-width:100%;}.signal-panel p{line-height:1.55;margin:8px 0}.signal-panel strong{font-variant-numeric:tabular-nums}.signal-panel{max-height:calc(100vh - 190px);overflow:auto}
+
+#pursuit-stats{font:12px/1.5 monospace;color:#ffc16f;border-top:1px solid #526c57;border-bottom:1px solid #526c57;padding:14px 0;margin:12px 0}
