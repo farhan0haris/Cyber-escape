@@ -1,0 +1,3 @@
+# Level 5 skill application
+
+Based on the public gamedev-skills/awesome-gamedev-agent-skills router, custom engines, game-loop, level-design, game-feel, game-visuals, game-ui-ux, procedural-gen and web-game-playtest guides. Preserve Canvas and the established menu/RAF lifecycle. Teach with a penalty-free first packet; develop armored threats; climax with faster traffic and charged lane purge. Seeded lane selection, separate simulation/rendering, 200-seed completion sweep, actual keyboard and replay smoke tests, short-laptop screenshot. Shapes/text distinguish safe and hostile traffic independently of color. Reduced motion and optional synthesized audio. Human difficulty and screenshot inspection remain required; automated runs are not human playtests.
