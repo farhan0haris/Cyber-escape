@@ -1,0 +1,3 @@
+# Blacksite: final mission
+
+Keep the original top-down operative and controls. Three recovery phases: revoke access, isolate network, restore trust. Each requires physical console access and a sustained interaction before the shield opens. Telegraph aimed volleys, targeted blasts and radial attacks; provide three-second recovery between phases and integrity replenishment. Destructible cover creates a choice between line of sight and protection. Use restrained industrial palette, mechanical core artwork, shape-based warnings, minimal HUD and reduced-motion effects. End at extraction. Existing Levels 1–4 untouched. No claim of human playtesting or professional imported art.
